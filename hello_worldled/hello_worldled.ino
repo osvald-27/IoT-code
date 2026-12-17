@@ -1,15 +1,13 @@
-
-const byte led_pin = 2;
-
 void setup() {
-  pinMode(led_pin, OUTPUT);
-
+  pinMode(8, OUTPUT);
+  pinMode(13, OUTPUT);
 }
 
 void loop() {
-  digitalWrite(led_pin, HIGH);
-  delay(1000);
-  digitalWrite(led_pin, LOW);
-  delay(1000);
-
+  digitalWrite(8, HIGH);
+  digitalWrite(13, HIGH);
+  for (volatile long i = 0; i < 200000; i++); // ~1 second loop
+  digitalWrite(8, LOW);
+  digitalWrite(13, LOW);
+  for (volatile long i = 0; i < 200000; i++);
 }
